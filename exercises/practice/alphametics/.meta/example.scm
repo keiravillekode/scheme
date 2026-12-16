@@ -1,5 +1,10 @@
 (import (rnrs))
 
+(define-record-type digit
+  (fields letter leading rank weight (mutable number)))
+
+
+
 class DIGIT < $IS_LT{DIGIT} is
    attr letter : CHAR;
    attr rank : INT; -- lowest column where letter appears
@@ -7,8 +12,6 @@ class DIGIT < $IS_LT{DIGIT} is
    attr leading : INT; -- 1 if digit cannot be 0
    attr number : INT;
 
-(define-record-type digit
-  (fields name (mutable coach) stats))
 
 (define (split-words puzzle)
   (let loop ((acc '())
@@ -20,4 +23,8 @@ class DIGIT < $IS_LT{DIGIT} is
       (else (loop acc end (- current 1))))))
 
 (define (solve puzzle)
+  (define words (split-words puzzle))
+  (define max-word-length (apply max (map string-length words)))
+  (define digits (make-vector 26))
+
   'implement-me!)
